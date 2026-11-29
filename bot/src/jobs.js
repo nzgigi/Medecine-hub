@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { ActivityType, EmbedBuilder } from "discord.js";
-import { BRAND, CH, DAILY_HOUR, DIGEST_HOUR, DIGEST_MINUTE, GUILD_ID, RECAP_HOUR, SITE } from "./config.js";
+import { BRAND, CH, DAILY_HOUR, DIGEST_HOUR, DIGEST_MINUTE, GUILD_ID, RECAP_HOUR, ROLE, SITE } from "./config.js";
 import { ADMIN_LOG_PATH, botDb, kvGet, kvSet, siteDb } from "./db.js";
 import { postChallenge, recapChallenge, todaysDaily } from "./challenges.js";
 import { reportError } from "./errors.js";
@@ -96,6 +96,8 @@ async function pollReports(client) {
       .setTimestamp(new Date(r.created_at));
     if (r.question_text) embed.addFields({ name: "Énoncé", value: `> ${truncate(r.question_text, 600).replace(/\n/g, "\n> ")}` });
     await channel.send({
+      content: `<@&${ROLE.admin}> nouveau signalement sur le site`,
+      allowedMentions: { roles: [ROLE.admin] },
       embeds: [embed],
       components: [{ type: 1, components: [
         { type: 2, style: 3, label: "Marquer résolu", emoji: { name: "✅" }, custom_id: `report:resolve:${r.id}` },

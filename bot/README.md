@@ -14,7 +14,7 @@ Processus Node indépendant du site (discord.js), lancé par pm2 à côté de lu
 **Automatismes**
 - 18 h : défi du jour dans `#défis-qcm` (ping du rôle 🎯) ; 8 h le lendemain : correction publique, séries en cours
 - 8 h 30 : résumé de l'équipe dans `#site` (inscriptions, séances, pic de visiteurs, signalements en attente)
-- Signalements de QCM du site → `#site` avec un bouton « Marquer résolu »
+- Signalements de QCM du site → `#site` avec ping du rôle admin et un bouton « Marquer résolu »
 - Journal d'administration du site et arrivées/départs → `#logs`, alerte anti-raid (6 arrivées en 1 min) dans `#staff`
 - Forums : accueil automatique des posts, votes 👍/👎 sur les suggestions, tickets support prévenant l'équipe (ping sur les bugs),
   message de statut et archivage quand un tag Résolu / Confirmée / Rejetée / Planifiée / Livrée / Refusée est posé
