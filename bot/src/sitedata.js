@@ -44,7 +44,7 @@ export async function onlineNow() {
     const response = await fetch(`${SITE_INTERNAL_URL}/api/presence/online`, { signal: AbortSignal.timeout(3000) });
     if (!response.ok) return null;
     const data = await response.json();
-    return Array.isArray(data.handles) ? data.handles.length : null;
+    return typeof data.count === "number" ? data.count : null;
   } catch {
     return null;
   }

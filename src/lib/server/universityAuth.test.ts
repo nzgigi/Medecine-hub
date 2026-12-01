@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  clientKey,
   createSessionToken,
   isAllowedEmail,
   nameFromEmail,
@@ -39,5 +40,18 @@ describe("nameFromEmail", () => {
   it("dérive un nom lisible", () => {
     expect(nameFromEmail("jean.dupont@univ-tlse3.fr")).toBe("Jean Dupont");
     expect(nameFromEmail("a1@utoulouse.fr")).toBe("Etudiant");
+  });
+});
+
+describe("clientKey", () => {
+  const request = (headers: Record<string, string>) => new Request("http://localhost", { headers });
+
+  it("ignore une adresse inventée par le visiteur", () => {
+    expect(clientKey(request({ "x-forwarded-for": "1.2.3.4, 203.0.113.9", "x-real-ip": "203.0.113.9" }))).toBe("203.0.113.9");
+    expect(clientKey(request({ "x-forwarded-for": "1.2.3.4, 203.0.113.9" }))).toBe("203.0.113.9");
+  });
+
+  it("reste utilisable sans en-tête", () => {
+    expect(clientKey(request({}))).toBe("unknown");
   });
 });

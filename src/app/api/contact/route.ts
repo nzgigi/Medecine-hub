@@ -2,19 +2,12 @@ import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
 import { notifyStaff } from "@/lib/server/discordNotify";
 import { escapeHtml } from "@/lib/server/security";
+import { clientKey } from "@/lib/server/universityAuth";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const RATE_LIMIT_WINDOW_MS = 1000 * 60 * 10;
 const RATE_LIMIT_MAX = 3;
 const contactAttempts = new Map<string, number[]>();
-
-function getClientKey(req: NextRequest) {
-  return (
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "unknown"
-  );
-}
 
 function isRateLimited(key: string) {
   const now = Date.now();
@@ -42,7 +35,7 @@ function cleanText(value: unknown, maxLength: number) {
 
 export async function POST(req: NextRequest) {
   try {
-    if (isRateLimited(getClientKey(req))) {
+    if (isRateLimited(clientKey(req))) {
       return NextResponse.json(
         { error: "Trop de messages envoyés, réessayez plus tard" },
         { status: 429 }

@@ -265,10 +265,15 @@ export function isRateLimited(key: string, max: number, windowMs: number) {
   return false;
 }
 
+/**
+ * Adresse du visiteur, pour limiter les abus. X-Real-IP est écrit par nginx.
+ * Dans X-Forwarded-For, nginx ajoute la vraie adresse à la fin : tout ce qui
+ * précède vient du visiteur et peut être inventé.
+ */
 export function clientKey(request: Request) {
   return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",").pop()?.trim() ||
     "unknown"
   );
 }
