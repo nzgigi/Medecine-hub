@@ -142,6 +142,8 @@ export default function Navbar() {
             <ThemeToggle variant="desktop" />
           </div>
 
+          <PwaInstallButton variant="icon" />
+
           <a
             href={DISCORD_INVITE_URL}
             target="_blank"
