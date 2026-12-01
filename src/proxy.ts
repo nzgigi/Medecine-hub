@@ -19,6 +19,7 @@ const PUBLIC_PREFIXES = [
   "/api/track/",
   "/api/discord/stats", // appelé par le bot Discord
   "/brand/",
+  "/icons/", // icônes de l'application installable
   "/mentions-legales",
   "/contact",
   "/api/contact",
@@ -26,7 +27,16 @@ const PUBLIC_PREFIXES = [
   "/api/og/",
 ];
 
-const PUBLIC_FILES = ["/favicon.ico", "/robots.txt", "/sitemap.xml"];
+// Le navigateur lit le manifeste et le service worker sans cookie de connexion : sans
+// ces exceptions, l'installation de l'application échouerait. Ils ne contiennent rien de privé.
+const PUBLIC_FILES = [
+  "/favicon.ico",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/manifest.webmanifest",
+  "/sw.js",
+  "/offline.html",
+];
 
 function isPublic(pathname: string) {
   return (

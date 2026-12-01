@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Mail, Scale } from "lucide-react";
 import Navbar from "./NavBar";
 import DiscordIcon from "./DiscordIcon";
+import PwaInstallButton from "./PwaInstallButton";
 import { DISCORD_INVITE_URL } from "@/lib/site";
 
 export default function SiteChrome({
@@ -83,6 +84,8 @@ export default function SiteChrome({
                 <Scale className="h-4 w-4" />
                 Mentions legales
               </Link>
+
+              <PwaInstallButton variant="footer" />
 
               <a
                 href={DISCORD_INVITE_URL}

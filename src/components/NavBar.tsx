@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import DiscordIcon from "./DiscordIcon";
+import PwaInstallButton from "./PwaInstallButton";
 import NotificationBell, { useNotifications } from "./NotificationBell";
 import { DISCORD_INVITE_URL } from "@/lib/site";
 import {
@@ -241,6 +242,8 @@ export default function Navbar() {
                 </Link>
               );
             })}
+
+            <PwaInstallButton variant="menu" onDone={() => setMobileMenuOpen(false)} />
 
             <a
               href={DISCORD_INVITE_URL}

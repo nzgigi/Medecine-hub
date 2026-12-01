@@ -194,6 +194,12 @@ export default function MentionsLegalesPage() {
               </p>
 
               <p>
+                Si vous installez Medecine Hub comme application, votre appareil
+                garde en plus une page d&apos;erreur affichée sans connexion. Le
+                site ne met en cache ni vos pages ni vos données.
+              </p>
+
+              <p>
                 Certaines de ces informations sont aussi envoyées au serveur, par
                 exemple vos résultats de QCM rattachés à votre compte ou cet
                 identifiant pour la présence en ligne. Elles ne sont pas

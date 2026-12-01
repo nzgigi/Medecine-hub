@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "../components/siteChrome";
 import PageViewTracker from "../components/PageViewTracker";
 import PresenceHeartbeat from "../components/PresenceHeartbeat";
+import PwaRegister from "../components/PwaRegister";
 import { DialogProvider } from "../components/DialogProvider";
 import { DISCORD_INVITE_URL } from "../lib/site";
 
@@ -25,7 +26,13 @@ export const metadata: Metadata = {
 
   icons: {
     icon: "/brand/favicon-icon.png",
-    apple: "/brand/favicon-icon.png",
+    apple: "/icons/apple-touch-icon.png",
+  },
+
+  appleWebApp: {
+    capable: true,
+    title: "Medecine Hub",
+    statusBarStyle: "default",
   },
 
   openGraph: {
@@ -61,6 +68,13 @@ export const metadata: Metadata = {
   verification: {
     google: "4kICAnwJ5y9gXJwfENfEFY6KXSvW_mh2qZ0WZuylnhM",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#151512" },
+  ],
 };
 
 const jsonLd = {
@@ -104,6 +118,7 @@ export default function RootLayout({
       >
         <PageViewTracker />
         <PresenceHeartbeat />
+        <PwaRegister />
         <DialogProvider>
           <SiteChrome>{children}</SiteChrome>
         </DialogProvider>
