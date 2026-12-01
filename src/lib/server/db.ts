@@ -224,6 +224,14 @@ export function getDb(): DatabaseSync {
 
     CREATE INDEX IF NOT EXISTS idx_question_reports_status ON question_reports(status);
 
+    CREATE TABLE IF NOT EXISTS encouragements (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_sub TEXT NOT NULL REFERENCES users(sub) ON DELETE CASCADE,
+      message TEXT NOT NULL,
+      show_profile INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS notification_reads (
       user_sub TEXT NOT NULL REFERENCES users(sub) ON DELETE CASCADE,
       notification_key TEXT NOT NULL,

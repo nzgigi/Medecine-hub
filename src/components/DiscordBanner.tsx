@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, FileText, Megaphone, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import DiscordIcon from "@/components/DiscordIcon";
 import { DISCORD_INVITE_URL } from "@/lib/site";
 
@@ -53,12 +53,6 @@ function OnlineCount({ stats, className = "" }: { stats: DiscordStats; className
     </p>
   );
 }
-
-const PERKS = [
-  { icon: MessageCircle, label: "Entraide" },
-  { icon: Megaphone, label: "Nouveautés du site" },
-  { icon: FileText, label: "Partage d'annales" },
-];
 
 interface DiscordBannerProps {
   variant?: "hero" | "compact";
@@ -123,77 +117,32 @@ export default function DiscordBanner({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Rejoindre le serveur Discord de Medecine Hub"
-      className={`group relative block overflow-hidden rounded-2xl bg-gradient-to-br from-discord-blurple via-discord-blurple to-discord-blurple-dark text-white shadow-lg shadow-discord-blurple/25 ring-1 ring-white/10 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-discord-blurple/30 ${className}`}
+      className={`group relative flex items-center gap-3 overflow-hidden rounded-xl bg-gradient-to-br from-discord-blurple to-discord-blurple-dark px-4 py-3 text-white shadow-md shadow-discord-blurple/20 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:shadow-lg ${className}`}
     >
-      {/* Halos aux couleurs de la marque Discord */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 animate-discord-float rounded-full bg-discord-fuchsia/40 blur-3xl motion-reduce:animate-none"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 animate-discord-float-slow rounded-full bg-discord-green/25 blur-3xl motion-reduce:animate-none"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -top-16 left-1/4 h-40 w-40 rounded-full bg-discord-yellow/20 blur-3xl"
+        className="pointer-events-none absolute -right-6 -top-10 h-28 w-28 rounded-full bg-discord-fuchsia/40 blur-2xl"
       />
 
-      {/* Grand logo en filigrane */}
-      <DiscordIcon className="pointer-events-none absolute -bottom-10 -right-6 h-56 w-56 rotate-12 text-white/10 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105 sm:h-64 sm:w-64" />
+      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-discord-blurple shadow-sm">
+        <DiscordIcon className="h-5 w-5" />
+      </span>
 
-      {/* Reflet qui traverse la carte au survol */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 transition-all duration-700 group-hover:left-full group-hover:opacity-100"
-      />
+      <span className="relative min-w-0 flex-1">
+        <span className="block text-sm font-black leading-tight sm:text-base">
+          Rejoins-nous sur Discord
+        </span>
+        {stats ? (
+          <OnlineCount stats={stats} className="mt-0.5 text-white/90" />
+        ) : (
+          <span className="block text-xs font-semibold text-white/70">Gratuit · un clic suffit</span>
+        )}
+      </span>
 
-      <div className="relative flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-start gap-4 sm:gap-5">
-          <span className="flex h-14 w-14 shrink-0 animate-discord-wiggle items-center justify-center rounded-2xl bg-white text-discord-blurple shadow-lg motion-reduce:animate-none sm:h-16 sm:w-16">
-            <DiscordIcon className="h-8 w-8 sm:h-9 sm:w-9" />
-          </span>
-
-          <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-white/90">
-              Communauté Discord
-            </span>
-
-            <h2 className="mt-2 text-2xl font-black leading-tight tracking-tight sm:text-3xl">
-              Révise avec d&apos;autres étudiants
-            </h2>
-
-            <p className="mt-1.5 max-w-xl text-sm leading-6 text-white/85 sm:text-base">
-              Rejoins le serveur Medecine Hub : pose tes questions, partage des annales et
-              suis les nouveautés du site.
-            </p>
-
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {PERKS.map(({ icon: Icon, label }) => (
-                <li
-                  key={label}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur-sm"
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="flex shrink-0 flex-col items-start gap-2 md:items-end">
-          <span className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-base font-black text-discord-blurple shadow-md transition group-hover:bg-white/95 group-hover:shadow-lg">
-            Rejoindre le serveur
-            <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </span>
-          {stats ? (
-            <OnlineCount stats={stats} className="text-white/90" />
-          ) : (
-            <span className="text-xs font-semibold text-white/70">Gratuit · un clic suffit</span>
-          )}
-        </div>
-      </div>
+      <span className="relative inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-black text-discord-blurple transition group-hover:bg-white/90">
+        <span className="hidden sm:inline">Rejoindre</span>
+        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </span>
     </a>
   );
 }

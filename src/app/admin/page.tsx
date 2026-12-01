@@ -46,6 +46,7 @@ import AdminAnnalesImport from "@/components/AdminAnnalesImport";
 import AdminMonitoringPanel from "@/components/AdminMonitoringPanel";
 import AdminReportsPanel from "@/components/AdminReportsPanel";
 import AdminSessionBadge from "@/components/AdminSessionBadge";
+import AdminEncouragementsPanel from "@/components/AdminEncouragementsPanel";
 
 interface MatiereIndex {
   matiere: string;
@@ -1712,7 +1713,10 @@ export default function AdminDashboard() {
         )}
 
         {activeTab === "signalements" && (
-          <AdminReportsPanel getAdminHeaders={getAdminHeaders} onStatus={showStatus} />
+          <div className="space-y-6">
+            <AdminReportsPanel getAdminHeaders={getAdminHeaders} onStatus={showStatus} />
+            <AdminEncouragementsPanel getAdminHeaders={getAdminHeaders} onStatus={showStatus} />
+          </div>
         )}
 
         {activeTab === "monitoring" && (

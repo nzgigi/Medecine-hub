@@ -6,6 +6,7 @@ import Link from "next/link";
 import MatiereCard from "@/components/MatiereCard";
 import DiscordBanner from "@/components/DiscordBanner";
 import DiscordIcon from "@/components/DiscordIcon";
+import Encouragement from "@/components/Encouragement";
 import { DISCORD_INVITE_URL } from "@/lib/site";
 import {
   ArrowRight,
@@ -258,7 +259,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Encouragement className="mt-6" />
+
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { label: "questions", value: totalQuestions, icon: BookOpen },
               { label: "epreuves", value: totalExams, icon: GraduationCap },
