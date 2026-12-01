@@ -3,6 +3,7 @@ import { getDb } from "./db";
 import { lastParisDays, parisDay } from "./days";
 import { safeJoinInside } from "./security";
 import { getHourlyPeaks, getOnlineHandles, getOnlineSnapshot } from "./presence";
+import { listAdminEncouragements } from "./encouragements";
 
 const DAYS_IN_SERIES = 30;
 const DAY_MS = 86_400_000;
@@ -152,6 +153,15 @@ export function getMonitoringData() {
     .prepare(`SELECT COUNT(*) AS count FROM question_reports WHERE status = 'nouveau'`)
     .get() as { count: number };
 
+  // Messages d'encouragement : l'auteur est visible ici même quand il a choisi l'anonymat
+  // (c'est réservé aux admins, pour la modération).
+  const allEncouragements = listAdminEncouragements();
+  const encouragements = {
+    total: allEncouragements.length,
+    thisWeek: allEncouragements.filter((item) => item.createdAt >= weekAgoIso).length,
+    recent: allEncouragements.slice(0, 10),
+  };
+
   const memory = process.memoryUsage();
 
   return {
@@ -160,6 +170,7 @@ export function getMonitoringData() {
     views,
     members,
     activity,
+    encouragements,
     openReports: Number(openReports.count) || 0,
     system: {
       uptimeSeconds: Math.round(process.uptime()),

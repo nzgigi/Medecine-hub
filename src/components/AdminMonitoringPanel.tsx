@@ -10,6 +10,7 @@ import {
   Cpu,
   Eye,
   Flag,
+  HeartPulse,
   RefreshCw,
   Server,
   Target,
@@ -296,7 +297,7 @@ export default function AdminMonitoringPanel({ getAdminHeaders }: AdminMonitorin
     );
   }
 
-  const { live, views, members, activity, system } = data;
+  const { live, views, members, activity, encouragements, system } = data;
   const maxTopPage = Math.max(1, ...views.topPages.map((page) => page.total));
   const peakToday = Math.max(0, ...live.hourly.map((slot) => slot.peak));
 
@@ -517,6 +518,66 @@ export default function AdminMonitoringPanel({ getAdminHeaders }: AdminMonitorin
             summary={`${formatNumber(attemptsTotal30)} ${plural(attemptsTotal30, "épreuve")} sur 30 jours`}
           />
         </ChartCard>
+      </section>
+
+      <section className={CARD_CLASS}>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="rounded-lg bg-emerald-50 p-2 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+              <HeartPulse className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-black">Encouragements récents</h3>
+              <p className="text-xs text-stone-500 dark:text-stone-400">
+                {formatNumber(encouragements.total)} {plural(encouragements.total, "message")} ·{" "}
+                {formatNumber(encouragements.thisWeek)} cette semaine · l&apos;auteur reste visible
+                ici même en mode anonyme
+              </p>
+            </div>
+          </div>
+          <p className="text-xs text-stone-400 dark:text-stone-500">
+            Pour en supprimer un : onglet Signalements.
+          </p>
+        </div>
+
+        {encouragements.recent.length === 0 ? (
+          <p className="text-sm text-stone-500 dark:text-stone-400">
+            Aucun message ajouté par les étudiants pour le moment.
+          </p>
+        ) : (
+          <ul className="divide-y divide-stone-100 dark:divide-stone-800">
+            {encouragements.recent.map((item) => (
+              <li key={item.id} className="py-3 text-sm">
+                <p className="break-words font-semibold text-stone-800 dark:text-stone-100">
+                  {item.message}
+                </p>
+                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500 dark:text-stone-400">
+                  <a
+                    href={`/profil/${item.userHandle}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-bold text-stone-700 hover:text-emerald-700 dark:text-stone-200 dark:hover:text-emerald-300"
+                  >
+                    {item.userName}
+                  </a>
+                  <span>@{item.userHandle}</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 font-bold ${
+                      item.showProfile
+                        ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+                        : "bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300"
+                    }`}
+                  >
+                    {item.showProfile ? "profil affiché" : "anonyme"}
+                  </span>
+                  <span title={new Date(item.createdAt).toLocaleString("fr-FR")}>
+                    {formatRelative(item.createdAt)}
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="grid gap-6 xl:grid-cols-3">
